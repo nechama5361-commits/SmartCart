@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Header, HTTPException
-from app.schemas.chat import ChatRequest, ChatResponse
-from app.utils.session_manager import SessionManager
+from schemas.chat import ChatRequest, ChatResponse
+from utils.session_manager import SessionManager
 
 router = APIRouter()
 session_manager = SessionManager()

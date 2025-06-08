@@ -1,9 +1,9 @@
-from fastapi import FastAPI, Depends
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from models import Product
 from core.db import SessionLocal
 
-app = FastAPI()
+router = APIRouter()
 
 # Dependency
 def get_db():
@@ -13,6 +13,6 @@ def get_db():
     finally:
         db.close()
 
-@app.get("/products")
+@router.get("/products")
 def read_products(db: Session = Depends(get_db)):
     return db.query(Product).all()
