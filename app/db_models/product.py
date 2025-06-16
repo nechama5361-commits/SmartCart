@@ -13,3 +13,4 @@ class Product(Base):
     weight_unit = Column(String(20))
 
     brand = relationship("Brand", back_populates="products")
+    candidate_items = relationship("PurchaseCandidateItem", back_populates="product")
