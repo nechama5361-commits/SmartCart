@@ -19,7 +19,7 @@ session_manager = SessionManager()
 def chat_endpoint(
     request: ChatRequest,
     session_id: str = Header(...),
-    db: Session = Depends(get_db)  # 👈 נדרש אם נשתמש ב-DB
+    db: Session = Depends(get_db) 
 ):
     session = session_manager.get_session(session_id)
     step = session.get("step", 0)
@@ -50,7 +50,6 @@ def chat_endpoint(
     elif step == 4:
         data["weight"] = message
 
-        # הכנה של המוצר הסופי
         product_entry = {
             "name": data["current_product"],
             "quantity": data["quantity"],
@@ -62,12 +61,10 @@ def chat_endpoint(
             data["products"] = []
         data["products"].append(product_entry)
 
-        # 🕸️ כאן קוראים לפונקציה של Web Scraping
+       
         product = creat_product(db, product_entry)
 
-        # scrape_product(product_entry)  # פונקציה שאת יכולה להגדיר בקובץ אחר
 
-        # ניקוי זמני
         del data["current_product"]
         del data["quantity"]
         del data["brand"]
@@ -83,7 +80,7 @@ def chat_endpoint(
         else:
             data["current_product"] = message
             reply = f"כמה יחידות של {message} אתה צריך?"
-            session["step"] = 2  # חוזרים לאיסוף פרטי מוצר חדש
+            session["step"] = 2  
 
     elif step == 6:
         data["delivery_method"] = message
@@ -93,7 +90,6 @@ def chat_endpoint(
     elif step == 7:
         data["delivery_time"] = message
 
-        # שמירת ההזמנה אם רוצים
         # crud.create_order(db, data)
 
         summary_lines = [
@@ -108,7 +104,6 @@ def chat_endpoint(
     else:
         reply = "ההזמנה הסתיימה. תודה שקנית אצלנו!"
 
-# עדכון הסשן
     session["data"] = data
     session_manager.update_session(session_id, session)
     return ChatResponse(reply=reply)
