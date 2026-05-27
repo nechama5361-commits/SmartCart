@@ -8,7 +8,7 @@ const Chat: React.FC = () => {
 
     const handleSendMessage = async () => {
         try {
-            const response = await axios.post('http://127.0.0.1:8000/chat', {
+            const response = await axios.post('http://127.0.0.1:8080/chat', {
                 message: message
             }, {
                 headers: {
@@ -43,7 +43,7 @@ const Chat: React.FC = () => {
                 />
             </div>
             <button onClick={handleSendMessage}>Send</button>
-            {reply && <div><strong>Reply:</strong> {reply}</div>}
+            {reply && <div><strong></strong> {reply}</div>}
         </div>
     );
 };
